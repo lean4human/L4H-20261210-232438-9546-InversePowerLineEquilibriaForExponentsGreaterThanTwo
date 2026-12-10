@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232438-9546-InversePowerLineEquilibriaForExponentsGreaterThanTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the following true for every real exponent $s>2$? An $s$-equilibrium exists, and a set $X\\subseteq\\mathbb R$ is an $s$-equilibrium if and only if there are real numbers $\\alpha>0$ and $\\beta$ such that\n$$\nX=\\{\\alpha n+\\beta:n\\in\\mathbb Z\\}.\n$$",
+          "title": "Inverse-power equilibria on the real line for exponents greater than two",
+          "value": "Classifies absolutely convergent equilibria for every real inverse-power exponent greater than two without requiring a global bound on the gaps. Together with Ferudun’s theorem it covers every real exponent greater than one."
+        },
+        "zh": {
+          "statement": "对每个实数指数 $s>2$，以下命题是否成立？存在 $s$-平衡构型，且集合 $X\\subseteq\\mathbb R$ 是 $s$-平衡构型，当且仅当存在实数 $\\alpha>0$ 和 $\\beta$ 使得\n$$\nX=\\{\\alpha n+\\beta:n\\in\\mathbb Z\\}.\n$$",
+          "title": "指数大于二时实直线上的逆幂斥力平衡",
+          "value": "在绝对收敛的约定下，对所有实数指数大于二的逆幂平衡构型作出分类，无需求助于点间距的全局上下界。与 Ferudun 的定理合用，覆盖所有大于一的实数指数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alper Ferudun"
+        ],
+        "locator": "arXiv:2610.06944v1, Remark 5.3, p. 8 (using Definition 1.1 and Theorem 1.2, p. 2)",
+        "path": "README.md",
+        "prior_credit": "Itai Benjamini asked the inverse-square question in Question 0.1 of Points in equilibrium. Georgakopoulos and Kolountzakis proved equal spacing when a largest or smallest gap is attained. Ferudun proved the classification for real exponents greater than one and at most two and posed the extension in Remark 5.3.",
+        "revision": "2e3c720deb357da92add86fb541dabed495df1d3",
+        "sha256": "0db4d0560b6fb5312a5b3eb404181d90af307670f563110e63699ee785efd0c9"
+      },
+      "state": "preparing",
+      "target_digest": "ef0a73060446d5ee9a99699b4ed973af1b0573154edba705734cad73cb6f3c06"
+    }
+  }
 }
