@@ -30,9 +30,9 @@
         ],
         "locator": "arXiv:2610.06944v1, Remark 5.3, p. 8 (using Definition 1.1 and Theorem 1.2, p. 2)",
         "path": "README.md",
-        "prior_credit": "Itai Benjamini asked the inverse-square question in Question 0.1 of Points in equilibrium. Georgakopoulos and Kolountzakis proved equal spacing when a largest or smallest gap is attained. Ferudun proved the classification for real exponents greater than one and at most two and posed the extension in Remark 5.3.",
-        "revision": "2e3c720deb357da92add86fb541dabed495df1d3",
-        "sha256": "0db4d0560b6fb5312a5b3eb404181d90af307670f563110e63699ee785efd0c9"
+        "prior_credit": "Itai Benjamini asked the inverse-square question in Question 0.1 of Points in equilibrium. Georgakopoulos and Kolountzakis proved equal spacing when a largest or smallest gap is attained. Ferudun proved the classification for real exponents greater than one and at most two and posed the extension in Remark 5.3. Trureturing later proved existence and the full classification for every real exponent greater than two under absolute convergence in the fixed Lean declaration.",
+        "revision": "7f9b30e93e3c9b93a97e2e3799ad76dfbc5a4b70",
+        "sha256": "f2a3a118d92d6218c9a61adaa7b5a0018040e8322ea1460f6d27e139046d874d"
       },
       "state": "preparing",
       "target_digest": "ef0a73060446d5ee9a99699b4ed973af1b0573154edba705734cad73cb6f3c06"
