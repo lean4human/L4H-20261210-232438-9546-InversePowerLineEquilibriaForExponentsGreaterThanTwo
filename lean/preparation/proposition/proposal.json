@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is the following true for every real exponent $s>2$? An $s$-equilibrium exists, and a set $X\\subseteq\\mathbb R$ is an $s$-equilibrium if and only if there are real numbers $\\alpha>0$ and $\\beta$ such that\n$$\nX=\\{\\alpha n+\\beta:n\\in\\mathbb Z\\}.\n$$",
+      "id": "exponent-range",
+      "lean_fragment": "  ∀ s : ℝ, 2 < s →\n    (∃ X : Set ℝ, isEquilibrium s X) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real $s>1$, an $s$-equilibrium is a set $X\\subseteq\\mathbb R$ with at least two points and finite intersection with every bounded interval. For every $x\\in X$, require both",
+      "id": "admissible-configurations",
+      "lean_fragment": "  let isEquilibrium (s : ℝ) (X : Set ℝ) : Prop :=\n    1 < s ∧\n      X.Nontrivial ∧\n      (∀ u v : ℝ, (X ∩ Set.Icc u v).Finite) ∧\n      ∀ x : ℝ, x ∈ X →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real $s>1$, an $s$-equilibrium is a set $X\\subseteq\\mathbb R$ with at least two points and finite intersection with every bounded interval. For every $x\\in X$, require both\n$$\n\\sum_{y\\in X\\setminus\\{x\\}} |y-x|^{-s}<\\infty",
+      "id": "absolute-force",
+      "lean_fragment": "      ∀ x : ℝ, x ∈ X →\n        Summable (fun y : {y : ℝ // y ∈ X ∧ y ≠ x} =>\n          Real.rpow |(y : ℝ) - x| (-s)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{y\\in X\\setminus\\{x\\}}\\operatorname{sgn}(y-x)|y-x|^{-s}=0.",
+      "id": "signed-equilibrium",
+      "lean_fragment": "        HasSum (fun y : {y : ℝ // y ∈ X ∧ y ≠ x} =>\n          Real.sign ((y : ℝ) - x) * Real.rpow |(y : ℝ) - x| (-s)) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following true for every real exponent $s>2$? An $s$-equilibrium exists, and a set $X\\subseteq\\mathbb R$ is an $s$-equilibrium if and only if there are real numbers $\\alpha>0$ and $\\beta$ such that\n$$\nX=\\{\\alpha n+\\beta:n\\in\\mathbb Z\\}.\n$$",
+      "id": "existence",
+      "lean_fragment": "  ∀ s : ℝ, 2 < s →\n    (∃ X : Set ℝ, isEquilibrium s X) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following true for every real exponent $s>2$? An $s$-equilibrium exists, and a set $X\\subseteq\\mathbb R$ is an $s$-equilibrium if and only if there are real numbers $\\alpha>0$ and $\\beta$ such that\n$$\nX=\\{\\alpha n+\\beta:n\\in\\mathbb Z\\}.\n$$",
+      "id": "rigidity-and-converse",
+      "lean_fragment": "    ∀ X : Set ℝ, isEquilibrium s X ↔\n      ∃ α : ℝ, 0 < α ∧ ∃ β : ℝ, X = Set.range (fun n : ℤ => α * (n : ℝ) + β)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "X=\\{\\alpha n+\\beta:n\\in\\mathbb Z\\}.",
+      "id": "integer-progression",
+      "lean_fragment": "      ∃ α : ℝ, 0 < α ∧ ∃ β : ℝ, X = Set.range (fun n : ℤ => α * (n : ℝ) + β)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first condition makes the signed sum absolutely convergent. Consecutive gaps may be arbitrarily small or arbitrarily large.",
+      "id": "no-extra-gap-hypotheses",
+      "lean_fragment": "  let isEquilibrium (s : ℝ) (X : Set ℝ) : Prop :=\n    1 < s ∧\n      X.Nontrivial ∧\n      (∀ u v : ℝ, (X ∩ Set.Icc u v).Finite) ∧\n      ∀ x : ℝ, x ∈ X →\n        Summable (fun y : {y : ℝ // y ∈ X ∧ y ≠ x} =>\n          Real.rpow |(y : ℝ) - x| (-s)) ∧\n        HasSum (fun y : {y : ℝ // y ∈ X ∧ y ≠ x} =>\n          Real.sign ((y : ℝ) - x) * Real.rpow |(y : ℝ) - x| (-s)) 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7f9b30e93e3c9b93a97e2e3799ad76dfbc5a4b70",
+  "reading": {
+    "en": {
+      "contribution": "The target states existence and both directions of the classification. At every point the force magnitudes must have finite sum and the signed forces must sum to zero. The classified sets are translates of the integers scaled by a positive real number.",
+      "credit": "Alper Ferudun posed this extension in Remark 5.3. Itai Benjamini asked the inverse-square case, and Agelos Georgakopoulos and Mihail N. Kolountzakis treated general decreasing forces when an extremal gap is attained. Ferudun proved the complementary range of exponents greater than one and at most two. Trureturing provides a later Lean proof of the extension.",
+      "motivation": "For repulsive inverse powers on the real line, ask whether equal spacing is forced for every real exponent greater than two, without assuming a uniform lower or upper bound on consecutive gaps.",
+      "statement": "Is the following true for every real exponent $s>2$? An $s$-equilibrium exists, and a set $X\\subseteq\\mathbb R$ is an $s$-equilibrium if and only if there are real numbers $\\alpha>0$ and $\\beta$ such that\n$$\nX=\\{\\alpha n+\\beta:n\\in\\mathbb Z\\}.\n$$",
+      "title": "Inverse-power equilibria on the real line for exponents greater than two"
+    },
+    "zh": {
+      "contribution": "目标给出存在性和双向分类。每个点所受力的大小之和必须有限，带符号的总力必须为零。分类所得的构型是整数集经正实数倍缩放再平移得到的点集。",
+      "credit": "Alper Ferudun 在备注 5.3 提出这一推广。Itai Benjamini 提出反平方情形。Agelos Georgakopoulos 与 Mihail N. Kolountzakis 证明一般递减力律下取到极端间距时的等距结论。Ferudun 证明了指数大于一且至多为二的互补范围。Trureturing 后来给出了该推广的 Lean 证明。",
+      "motivation": "在实直线上，对于任意大于二的实数指数，逆幂斥力的平衡是否迫使粒子等距排列？这个提问不预设相邻间距有全局上界或正的全局下界。",
+      "statement": "对每个实数指数 $s>2$，以下命题是否成立？存在 $s$-平衡构型，且集合 $X\\subseteq\\mathbb R$ 是 $s$-平衡构型，当且仅当存在实数 $\\alpha>0$ 和 $\\beta$ 使得\n$$\nX=\\{\\alpha n+\\beta:n\\in\\mathbb Z\\}.\n$$",
+      "title": "指数大于二时实直线上的逆幂斥力平衡"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232438-9546-InversePowerLineEquilibriaForExponentsGreaterThanTwo",
+  "review_scope": {
+    "boundary_cases": "The strict boundary at two leaves the paper’s endpoint in its proved range. Empty and singleton sets and zero-step lattices are excluded. No assumption controls extreme gaps.",
+    "correspondence": {
+      "conclusion": "There is an equilibrium at each allowed exponent, and each real subset is an equilibrium exactly when it is an affine image of all integers with positive step.",
+      "correspondence": "The punctured subtype encodes the paper’s punctured index set, and the affine Set.range encodes precisely the stated double-infinite arithmetic progression.",
+      "definitions": "The equilibrium definition on page 2 includes at least two points, local finiteness, finite force magnitudes, and unordered zero signed force.",
+      "hypotheses": "The classification uses the real exponent range above two and the literal equilibrium predicate. No global gap bound or attained extremal gap is assumed.",
+      "reviewer": "site-review-kD3E3st9KCEVsH8i0vCD6ue3oi0hOQR-zK4jGKtJL_w",
+      "scope": "The target is the absolute-convergence inverse-power problem. The arbitrary-force and principal-value questions recorded in Remark 5.4 have separate scopes.",
+      "source_statement": "Alper Ferudun’s Remark 5.3 asks whether the conclusion of Theorem 1.2 holds for all real exponents greater than two."
+    },
+    "dependencies": "Definitions use Mathlib real powers and signs, sets, interval finiteness and unordered sums. The frozen target does not import or assume the fixed Trureturing result.",
+    "domains": "Exponents, centers, endpoints, step and translation are real. The point configuration is a real subset and affine lattice indices range over all integers.",
+    "nonvacuity": "For every exponent in scope the integer lattice meets the predicate, by the absolutely convergent progression converse on page 8, and existence is explicit in the target.",
+    "preparer": "site-publication-7f9b30e93e3c9b93a97e2e3799ad76dfbc5a4b70",
+    "reviewer": "site-review-kD3E3st9KCEVsH8i0vCD6ue3oi0hOQR-zK4jGKtJL_w",
+    "source_sha256": "f2a3a118d92d6218c9a61adaa7b5a0018040e8322ea1460f6d27e139046d874d",
+    "target_digest": "ef0a73060446d5ee9a99699b4ed973af1b0573154edba705734cad73cb6f3c06"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alper Ferudun"
+    ],
+    "locator": "arXiv:2610.06944v1, Remark 5.3, p. 8 (using Definition 1.1 and Theorem 1.2, p. 2)",
+    "path": "README.md",
+    "prior_credit": "Itai Benjamini asked the inverse-square question in Question 0.1 of Points in equilibrium. Georgakopoulos and Kolountzakis proved equal spacing when a largest or smallest gap is attained. Ferudun proved the classification for real exponents greater than one and at most two and posed the extension in Remark 5.3. Trureturing later proved existence and the full classification for every real exponent greater than two under absolute convergence in the fixed Lean declaration.",
+    "revision": "7f9b30e93e3c9b93a97e2e3799ad76dfbc5a4b70",
+    "sha256": "f2a3a118d92d6218c9a61adaa7b5a0018040e8322ea1460f6d27e139046d874d"
+  },
+  "source_digest": "f2a3a118d92d6218c9a61adaa7b5a0018040e8322ea1460f6d27e139046d874d",
+  "sources": {
+    "README.md": {
+      "sha256": "f2a3a118d92d6218c9a61adaa7b5a0018040e8322ea1460f6d27e139046d874d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.PSeries\nimport Mathlib.Basic.Real.Sign\nimport Mathlib.Algebra.Ring.Periodic\nimport Mathlib.Topology.Algebra.InfiniteSum.NatInt\n\ndef wishpool_target_prop : Prop :=\n  let isEquilibrium (s : ℝ) (X : Set ℝ) : Prop :=\n    1 < s ∧\n      X.Nontrivial ∧\n      (∀ u v : ℝ, (X ∩ Set.Icc u v).Finite) ∧\n      ∀ x : ℝ, x ∈ X →\n        Summable (fun y : {y : ℝ // y ∈ X ∧ y ≠ x} =>\n          Real.rpow |(y : ℝ) - x| (-s)) ∧\n        HasSum (fun y : {y : ℝ // y ∈ X ∧ y ≠ x} =>\n          Real.sign ((y : ℝ) - x) * Real.rpow |(y : ℝ) - x| (-s)) 0\n  ∀ s : ℝ, 2 < s →\n    (∃ X : Set ℝ, isEquilibrium s X) ∧\n    ∀ X : Set ℝ, isEquilibrium s X ↔\n      ∃ α : ℝ, 0 < α ∧ ∃ β : ℝ, X = Set.range (fun n : ℤ => α * (n : ℝ) + β)\n",
+    "state": "preparing",
+    "target_digest": "ef0a73060446d5ee9a99699b4ed973af1b0573154edba705734cad73cb6f3c06"
+  },
+  "target_id": "proposition"
+}

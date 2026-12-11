@@ -24,6 +24,30 @@
           "value": "在绝对收敛的约定下，对所有实数指数大于二的逆幂平衡构型作出分类，无需求助于点间距的全局上下界。与 Ferudun 的定理合用，覆盖所有大于一的实数指数。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict boundary at two leaves the paper’s endpoint in its proved range. Empty and singleton sets and zero-step lattices are excluded. No assumption controls extreme gaps.",
+        "correspondence": {
+          "conclusion": "There is an equilibrium at each allowed exponent, and each real subset is an equilibrium exactly when it is an affine image of all integers with positive step.",
+          "correspondence": "The punctured subtype encodes the paper’s punctured index set, and the affine Set.range encodes precisely the stated double-infinite arithmetic progression.",
+          "definitions": "The equilibrium definition on page 2 includes at least two points, local finiteness, finite force magnitudes, and unordered zero signed force.",
+          "hypotheses": "The classification uses the real exponent range above two and the literal equilibrium predicate. No global gap bound or attained extremal gap is assumed.",
+          "reviewer": "site-review-kD3E3st9KCEVsH8i0vCD6ue3oi0hOQR-zK4jGKtJL_w",
+          "scope": "The target is the absolute-convergence inverse-power problem. The arbitrary-force and principal-value questions recorded in Remark 5.4 have separate scopes.",
+          "source_statement": "Alper Ferudun’s Remark 5.3 asks whether the conclusion of Theorem 1.2 holds for all real exponents greater than two."
+        },
+        "dependencies": "Definitions use Mathlib real powers and signs, sets, interval finiteness and unordered sums. The frozen target does not import or assume the fixed Trureturing result.",
+        "domains": "Exponents, centers, endpoints, step and translation are real. The point configuration is a real subset and affine lattice indices range over all integers.",
+        "evidence": {
+          "audit_sha256": "cfd9fcfdd40c992fe47d1fa51c425e0b46da10a88351d87737435cb4df945142",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c16c094ccc5481fadf62fe0c5221dbd94160f879ca1c7121e65784e732ffc535"
+        },
+        "nonvacuity": "For every exponent in scope the integer lattice meets the predicate, by the absolutely convergent progression converse on page 8, and existence is explicit in the target.",
+        "preparer": "site-publication-7f9b30e93e3c9b93a97e2e3799ad76dfbc5a4b70",
+        "reviewer": "site-review-kD3E3st9KCEVsH8i0vCD6ue3oi0hOQR-zK4jGKtJL_w",
+        "source_sha256": "f2a3a118d92d6218c9a61adaa7b5a0018040e8322ea1460f6d27e139046d874d",
+        "target_digest": "ef0a73060446d5ee9a99699b4ed973af1b0573154edba705734cad73cb6f3c06"
+      },
       "source": {
         "authors": [
           "Alper Ferudun"
@@ -34,7 +58,7 @@
         "revision": "7f9b30e93e3c9b93a97e2e3799ad76dfbc5a4b70",
         "sha256": "f2a3a118d92d6218c9a61adaa7b5a0018040e8322ea1460f6d27e139046d874d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ef0a73060446d5ee9a99699b4ed973af1b0573154edba705734cad73cb6f3c06"
     }
   }

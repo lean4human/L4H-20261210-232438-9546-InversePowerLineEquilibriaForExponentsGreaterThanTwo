@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two itself belongs to Ferudun’s proved range, and fractional real exponents greater than two are included here.",
+      "clause": "exponent-range",
+      "conclusion": "For each such exponent the consequent requires both existence and the full classification of all real subsets.",
+      "definitions": "The exponent controls the inverse real power in Definition 1.1 and is also a parameter of the local predicate.",
+      "dependencies": "Remark 5.3 on page 8 points to Theorem 1.2 on page 2 and reuses the predicate in Definition 1.1.",
+      "hypotheses": "The sole outer restriction is that the exponent is greater than two, which supplies the definition’s threshold above one.",
+      "nonvacuity": "The consequent has an explicit existence conjunct for each exponent, so its classification cannot be vacuous.",
+      "quantifiers": "The outer universal quantifier runs over all real exponents with a strict lower cutoff at two.",
+      "scope_and_credit": "The larger-exponent question is Ferudun’s explicit question, distinct from Benjamini’s fixed inverse-square case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty sets and singletons fail nontriviality. Degenerate or reversed endpoint choices add no substantive restriction.",
+      "clause": "admissible-configurations",
+      "conclusion": "Each admissible equilibrium has the stated cardinality and interval property as well as the two force conditions.",
+      "definitions": "Nontrivial means the set contains two distinct points. Intersections with all closed bounded intervals express local finiteness.",
+      "dependencies": "Definition 1.1 retains local finiteness explicitly. Every bounded interval lies in a closed bounded interval.",
+      "hypotheses": "The definition carries the exponent restriction above one, nontriviality, and local finiteness as separate conjuncts.",
+      "nonvacuity": "The integers are nontrivial and only finitely many of them lie inside any bounded interval.",
+      "quantifiers": "For each real set, interval finiteness is quantified over every pair of real endpoints and the force conditions over every member.",
+      "scope_and_credit": "The target uses Ferudun’s definition with no prior enumerability assumption or uniform gap condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only the self term is excluded. Both sides of the center contribute, with no removal of far or near distinct points.",
+      "clause": "absolute-force",
+      "conclusion": "Equation 1 requires finite total force. A real-valued sum of the nonnegative terms must exist in Lean.",
+      "definitions": "Each unsigned term is the real power of absolute distance with the negated exponent. Summable expresses convergence of this nonnegative family.",
+      "dependencies": "Definition 1.1 equation 1 and its explanation bind the finite unsigned sum to absolute convergence of the signed forces.",
+      "hypotheses": "The punctured subtype enforces both membership and exclusion of the center, so the distance in each term is positive.",
+      "nonvacuity": "For a positive-step progression the two one-sided series are scaled convergent p-series at every permitted exponent.",
+      "quantifiers": "Every member is a force center, and every other member of the same set occurs as one term in the sum.",
+      "scope_and_credit": "This is Ferudun’s absolute-convergence convention. The principal-value variant is a separate formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Changing direction across the center reverses the sign. Cancellation of divergent symmetric partial sums does not suffice.",
+      "clause": "signed-equilibrium",
+      "conclusion": "HasSum with value zero requires the unordered signed sum to exist and be zero at that center.",
+      "definitions": "Real.sign applied to the oriented difference gives the paper’s sign factor, multiplied by the same force magnitude.",
+      "dependencies": "Definition 1.1 equation 2 gives the sign orientation and target zero. Remark 1.3 explains the unordered convention.",
+      "hypotheses": "The index excludes the center, and the unsigned Summable conjunct guarantees absolute convergence of the signed sum.",
+      "nonvacuity": "Opposite integer offsets in an affine progression have equal magnitudes and opposite signs in the absolutely convergent sum.",
+      "quantifiers": "The requirement holds at every member of the set over the same punctured index type as the unsigned force.",
+      "scope_and_credit": "This clause preserves Ferudun’s force-balance condition without an exception for any particle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty set or a singleton could cancel by an empty sum but cannot witness existence under this definition.",
+      "clause": "existence",
+      "conclusion": "The first conjunct explicitly asserts existence before the separate universal classification.",
+      "definitions": "Existence uses the same equilibrium predicate as the following classification, with no relaxation of the definition.",
+      "dependencies": "Theorem 1.2 gives the progression converse. Its proof only needs the exponent to exceed one for those progressions.",
+      "hypotheses": "The existence obligation is under the outer exponent hypothesis and does not assume that any candidate point set is already in equilibrium.",
+      "nonvacuity": "The integers witness existence by the progression converse on page 8, which applies to all exponents above one.",
+      "quantifiers": "For each permitted real exponent there exists at least one subset of the real line satisfying equilibrium.",
+      "scope_and_credit": "Existence makes explicit a consequence of the requested full converse and is consistent with the scope note on page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence concerns sets. It does not prescribe an arbitrary enumeration or assume a global gap bound.",
+      "clause": "rigidity-and-converse",
+      "conclusion": "The forward implication classifies each equilibrium. The reverse implication verifies equilibrium for every positive-step affine progression.",
+      "definitions": "Equilibrium is the complete local predicate, and being a progression is equality with an affine image of all integers.",
+      "dependencies": "Theorem 1.2 gives both directions. Remark 5.3 asks for its conclusion beyond two, where page 8 already proves the converse.",
+      "hypotheses": "Rigidity assumes the stated equilibrium predicate and the outer exponent range. For the converse the witness step must be positive.",
+      "nonvacuity": "The converse gives a concrete family of equilibria, including the integers, for each exponent in the target.",
+      "quantifiers": "The equivalence quantifies over all real subsets for each exponent. Step and translation witnesses may depend on the subset.",
+      "scope_and_credit": "Ferudun’s Remark 5.3 supplies the problem. The Trureturing result at the declaration cited by the revision-four metadata proves both directions and establishes existence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero step is excluded. Negative, zero, and positive indices all occur, which excludes one-sided progressions.",
+      "clause": "integer-progression",
+      "conclusion": "The set equals the entire affine lattice. Containment in a lattice or eventual equal spacing would be weaker.",
+      "definitions": "Set.range of the affine map on integers is precisely the set comprehension in the manuscript.",
+      "dependencies": "Theorem 1.2 on page 2 gives the affine representation, including its positivity and the integer indexing.",
+      "hypotheses": "A positive real step is required, the translation is real and unrestricted, and integer indices are cast to real numbers.",
+      "nonvacuity": "The witness step one and translation zero yields the integers for the existence clause.",
+      "quantifiers": "The step and translation are existential real witnesses, and the range runs over every integer in both directions.",
+      "scope_and_credit": "The exact set form comes from Ferudun. The increasing enumeration in the paper serves only as an equivalent description.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Very small or very large gaps are allowed in candidate configurations. Their occurrence is not asserted for classified equilibria.",
+      "clause": "no-extra-gap-hypotheses",
+      "conclusion": "The classification must derive constant positive spacing from equilibrium, without a lower or upper gap bound as an input.",
+      "definitions": "Local finiteness controls point counts on individual bounded intervals. It does not stipulate a uniform restriction on consecutive gaps.",
+      "dependencies": "Theorem 1.2’s scope note on page 2 and the small-gap obstacle in Remark 5.3 explain the absence of a gap restriction.",
+      "hypotheses": "The target lists the exponent restriction, nontriviality, local finiteness, finite total force, and zero signed force.",
+      "nonvacuity": "Progressions with arbitrary positive real step are allowed, so the statement does not impose a universal numerical gap cutoff.",
+      "quantifiers": "The set classification applies for every real subset meeting the equilibrium predicate, without quantifying over separate gap bounds.",
+      "scope_and_credit": "The frozen target retains Ferudun’s unrestricted scope rather than adopting the extremal-gap hypothesis of the older partial result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c16c094ccc5481fadf62fe0c5221dbd94160f879ca1c7121e65784e732ffc535",
+  "repository": "lean4human/L4H-20261210-232438-9546-InversePowerLineEquilibriaForExponentsGreaterThanTwo",
+  "reviewer_operation": "site-review-kD3E3st9KCEVsH8i0vCD6ue3oi0hOQR-zK4jGKtJL_w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Alper Ferudun’s arXiv version 2610.06944v1 places the original extension question in Remark 5.3 on page 8. It asks whether the conclusion of Theorem 1.2 holds for every real exponent greater than two. The frozen target carries over Definition 1.1 on page 2, including nontriviality, local finiteness, absolute force convergence and zero signed force at every point. It asserts both implications for every real subset and uses a positive real step, arbitrary real translation and the entire integer index set. Its explicit existence conjunct follows from the progression converse on page 8. Remark 5.4 records the general-force and principal-value questions with their own scopes. The revision-four metadata credits Ferudun for the original question and cites the fixed Trureturing declaration as the subsequent affirmative answer.",
+  "source_digest": "f2a3a118d92d6218c9a61adaa7b5a0018040e8322ea1460f6d27e139046d874d",
+  "target_id": "proposition"
+}
